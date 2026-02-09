@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinjamBarangSekolah - Aplikasi Peminjaman Barang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+        }
+
+        :root {
+            --pink-light: #FFD6E7;
+            --pink-medium: #FFB6C1;
+            --pink-dark: #FF8BA0;
+            --yellow-light: #FFF9C4;
+            --yellow-medium: #FFEAA7;
+            --yellow-dark: #FFD166;
+            --blue-light: #B5EAD7;
+            --green-light: #C7F9CC;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--yellow-light) 50%, var(--pink-light) 100%);
+            color: #5A5A5A;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 40px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND KYUT DENGAN POLA LOVE */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 217, 102, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(181, 234, 215, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 60% 20%, rgba(255, 214, 231, 0.3) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.1) 10px, rgba(255, 255, 255, 0.1) 20px);
+            z-index: -3;
+            animation: bg-shimmer 10s infinite alternate;
+        }
+
+        @keyframes bg-shimmer {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 100px 100px;
+            }
+        }
+
+        /* ANIMASI LOVE YANG MELAYANG */
+        .floating-love {
+            position: fixed;
+            font-size: 1.2rem;
+            color: #FF6B8B;
+            opacity: 0.7;
+            z-index: -1;
+            animation: love-float 20s infinite linear;
+            text-shadow: 0 0 10px rgba(255, 107, 139, 0.3);
+        }
+
+        @keyframes love-float {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ANIMASI BINTANG BERKILAP */
+        .floating-star {
+            position: fixed;
+            font-size: 1rem;
+            color: #FFD166;
+            opacity: 0.5;
+            z-index: -2;
+            animation: star-twinkle 3s infinite alternate;
+        }
+
+        @keyframes star-twinkle {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 0.8;
+                transform: scale(1.2);
+            }
+        }
+
+        /* EFEK GELEMBUNG KYUT */
+        .floating-bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: -1;
+            animation: bubble-float 15s infinite linear;
+        }
+
+        @keyframes bubble-float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink-medium));
+            color: white;
+            padding: 25px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px dotted var(--yellow-medium);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 30px;
+        }
+
+        header::before {
+            content: "❤️✨💖🌟";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: header-decor 20s infinite linear;
+        }
+
+        @keyframes header-decor {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            animation: logo-bounce 2s infinite ease-in-out;
+            color: white;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes logo-bounce {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(10deg);
+            }
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #fff, var(--yellow-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 3px 3px 0px rgba(255, 182, 193, 0.3);
+            position: relative;
+            padding: 0 15px;
+        }
+
+        .logo h1::before {
+            content: '✨';
+            position: absolute;
+            left: -25px;
+            top: -15px;
+            animation: sparkle 2s infinite;
+        }
+
+        .logo h1::after {
+            content: '💖';
+            position: absolute;
+            right: -30px;
+            bottom: -10px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+            animation: pop-in 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop-in {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid var(--pink-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, var(--pink-medium), var(--yellow-medium), var(--blue-light));
+            z-index: -1;
+            border-radius: 35px;
+            opacity: 0.3;
+            animation: card-glow 4s infinite alternate;
+        }
+
+        @keyframes card-glow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.5; }
+        }
+
+        .card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border-color: var(--pink-dark);
+        }
+
+        .card h2 {
+            color: #FF6B8B;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px dotted var(--blue-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            font-size: 1.6rem;
+        }
+
+        .card h2 i {
+            color: var(--pink-dark);
+            animation: icon-dance 2s infinite;
+        }
+
+        @keyframes icon-dance {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: slide-in-left 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes slide-in-left {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #FF6B8B;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-left: 30px;
+            font-size: 1.1rem;
+        }
+
+        .form-group label::before {
+            content: '🌸';
+            position: absolute;
+            left: 0;
+            top: -2px;
+            font-size: 1.2rem;
+            animation: flower-spin 4s infinite linear;
+        }
+
+        @keyframes flower-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 25px;
+            border: 3px solid var(--yellow-medium);
+            border-radius: 20px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            color: #5A5A5A;
+            font-family: 'Comic Sans MS', cursive;
+        }
+
+        .form-control:focus {
+            border-color: var(--pink-dark);
+            outline: none;
+            box-shadow: 0 0 0 5px rgba(255, 182, 193, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--pink-medium), var(--pink-dark));
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 15px 30px rgba(255, 182, 193, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--yellow-medium), var(--yellow-dark));
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #FF6B8B, #FF4757);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 25px;
+            border: 4px solid var(--blue-light);
+            background: white;
+            position: relative;
+            margin-top: 15px;
+        }
+
+        .table-container::before {
+            content: '📋💖';
+            position: absolute;
+            top: -20px;
+            right: 25px;
+            font-size: 1.8rem;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            border: 3px solid var(--pink-medium);
+            animation: clipboard-bounce 2s infinite;
+        }
+
+        @keyframes clipboard-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--pink-medium), var(--yellow-medium));
+            color: white;
+            border-bottom: 4px dotted white;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 2px dashed var(--yellow-light);
+            transition: all 0.3s ease;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            animation: row-bounce 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes row-bounce {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        tbody tr:nth-child(1) { animation-delay: 0.1s; }
+        tbody tr:nth-child(2) { animation-delay: 0.2s; }
+        tbody tr:nth-child(3) { animation-delay: 0.3s; }
+        tbody tr:nth-child(4) { animation-delay: 0.4s; }
+        tbody tr:nth-child(5) { animation-delay: 0.5s; }
+
+        tbody tr:hover {
+            background-color: rgba(255, 182, 193, 0.1);
+            transform: scale(1.02);
+        }
+
+        .status {
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            animation: status-wiggle 2s infinite;
+            position: relative;
+        }
+
+        @keyframes status-wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        .status-active {
+            background-color: rgba(181, 234, 215, 0.3);
+            color: #2ECC71;
+            border: 3px solid var(--blue-light);
+        }
+
+        .status-returned {
+            background-color: rgba(255, 234, 167, 0.3);
+            color: #FF9F43;
+            border: 3px solid var(--yellow-medium);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #FF6B8B;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.4) rotate(180deg);
+            background-color: rgba(255, 107, 139, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 4px dotted var(--pink-medium);
+            color: #FF6B8B;
+            animation: fade-in-up 1s ease-out;
+        }
+
+        @keyframes fade-in-up {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: #FFB6C1;
+            animation: empty-pulse 3s infinite;
+        }
+
+        @keyframes empty-pulse {
+            0%, 100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .empty-message i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: empty-icon-bounce 3s infinite ease-in-out;
+        }
+
+        @keyframes empty-icon-bounce {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(-15deg);
+            }
+            75% {
+                transform: translateY(-20px) rotate(15deg);
+            }
+        }
+
+        .animation-container {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .book-animation {
+            display: inline-block;
+            font-size: 5rem;
+            color: #FF6B8B;
+            animation: book-jump 2s infinite ease-in-out;
+            filter: drop-shadow(0 10px 20px rgba(255, 107, 139, 0.4));
+        }
+
+        @keyframes book-jump {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        .pulse {
+            animation: cute-pulse 0.6s ease-out;
+        }
+
+        @keyframes cute-pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.4);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 35px;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            backdrop-filter: blur(10px);
+            border: 3px solid white;
+            max-width: 350px;
+        }
+
+        .notification::before {
+            content: '✨';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8rem;
+            animation: notification-sparkle 2s infinite;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification-success {
+            background: linear-gradient(135deg, rgba(181, 234, 215, 0.9), rgba(130, 224, 170, 0.9));
+        }
+
+        .notification-danger {
+            background: linear-gradient(135deg, rgba(255, 107, 139, 0.9), rgba(255, 71, 87, 0.9));
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+            animation: stats-float 0.8s ease-out;
+        }
+
+        @keyframes stats-float {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            border: 4px solid var(--yellow-medium);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '💖';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: heart-float 3s infinite ease-in-out;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            border-color: var(--pink-dark);
+        }
+
+        .stat-item i {
+            font-size: 2.8rem;
+            color: #FF6B8B;
+            margin-bottom: 15px;
+            animation: icon-float 3s infinite ease-in-out;
+        }
+
+        @keyframes icon-float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #FF6B8B;
+            transition: all 0.3s ease;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item:hover .stat-value {
+            color: #FF4757;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #FF8BA0;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating loves -->
+    <div id="floating-loves"></div>
+    
+    <!-- Floating stars -->
+    <div id="floating-stars"></div>
+    
+    <!-- Floating bubbles -->
+    <div id="floating-bubbles"></div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-school"></i>
+                <h1>Sistem Informasi <span>Peminjaman Barang </span>Sekolah</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="animation-container">
+            <div class="book-animation pulse">
+                <i class="fas fa-book-open"></i>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <i class="fas fa-clipboard-list"></i>
+                <div class="stat-value" id="total-peminjaman">3</div>
+                <div class="stat-label">Total Peminjaman</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-running"></i>
+                <div class="stat-value" id="pinjam-aktif">2</div>
+                <div class="stat-label">Sedang Dipinjam</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-check-circle"></i>
+                <div class="stat-value" id="dikembalikan">1</div>
+                <div class="stat-label">Telah Dikembalikan</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-boxes"></i>
+                <div class="stat-value" id="total-barang">4</div>
+                <div class="stat-label">Total Barang</div>
+            </div>
+        </div>
+
+        <main>
+            <section class="card">
+                <h2><i class="fas fa-edit"></i> Form Peminjaman Barang</h2>
+                <form id="peminjaman-form">
+                    <div class="form-group">
+                        <label for="nama"><i class="fas fa-user"></i> Nama Peminjam</label>
+                        <input type="text" id="nama" class="form-control" placeholder="Masukkan nama lengkap siswa" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kelas"><i class="fas fa-users"></i> Kelas</label>
+                        <select id="kelas" class="form-control" required>
+                            <option value="">Pilih Kelas</option>
+                            <optgroup label="Kelas 10">
+                                <option value="10A">10 A</option>
+                                <option value="10B">10 B</option>
+                                <option value="10C">10 C</option>
+                                <option value="10D">10 D</option>
+                                <option value="10E">10 E</option>
+                                <option value="10F">10 F</option>
+                                <option value="10G">10 G</option>
+                                <option value="10H">10 H</option>
+                                <option value="10I">10 I</option>
+                                <option value="10J">10 J</option>
+                                <option value="10K">10 K</option>
+                                <option value="10L">10 L</option>
+                            </optgroup>
+                            <optgroup label="Kelas 11">
+                                <option value="11A">11 A</option>
+                                <option value="11B">11 B</option>
+                                <option value="11C">11 C</option>
+                                <option value="11D">11 D</option>
+                                <option value="11E">11 E</option>
+                                <option value="11F">11 F</option>
+                                <option value="11G">11 G</option>
+                                <option value="11H">11 H</option>
+                                <option value="11I">11 I</option>
+                                <option value="11J">11 J</option>
+                                <option value="11K">11 K</option>
+                            </optgroup>
+                            <optgroup label="Kelas 12">
+                                <option value="12A">12 A</option>
+                                <option value="12B">12 B</option>
+                                <option value="12C">12 C</option>
+                                <option value="12D">12 D</option>
+                                <option value="12E">12 E</option>
+                                <option value="12F">12 F</option>
+                                <option value="12G">12 G</option>
+                                <option value="12H">12 H</option>
+                                <option value="12I">12 I</option>
+                                <option value="12J">12 J</option>
+                                <option value="12K">12 K</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="barang"><i class="fas fa-box"></i> Barang yang Dipinjam</label>
+                        <input type="text" id="barang" class="form-control" placeholder="Masukkan nama barang yang dipinjam" required>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-row">
+                            <div>
+                                <label for="jumlah"><i class="fas fa-sort-amount-up"></i> Jumlah Barang</label>
+                                <input type="number" id="jumlah" class="form-control" min="1" max="10" value="1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-row">
+                            <div>
+                                <label for="tanggal-pinjam"><i class="fas fa-calendar-alt"></i> Tanggal Peminjaman</label>
+                                <input type="date" id="tanggal-pinjam" class="form-control" required>
+                            </div>
+                            <div>
+                                <label for="tanggal-kembali"><i class="fas fa-calendar-check"></i> Tanggal Pengembalian</label>
+                                <input type="date" id="tanggal-kembali" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="buttons">
+                        <button type="submit" class="btn btn-secondary">
+                            <i class="fas fa-save"></i> Simpan Data
+                        </button>
+                        <button type="button" id="reset-btn" class="btn">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2><i class="fas fa-history"></i> Daftar Peminjaman</h2>
+                <div class="table-container">
+                    <table id="peminjaman-table">
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Kelas</th>
+                                <th>Barang</th>
+                                <th>Jumlah</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="peminjaman-body">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                    <div id="empty-table" class="empty-message">
+                        <i class="fas fa-clipboard"></i>
+                        <h3>Belum ada data peminjaman</h3>
+                        <p>Mulai dengan mengisi form di samping</p>
+                    </div>
+                </div>
+                <div class="buttons" style="margin-top: 20px;">
+                    <button id="detail-btn" class="btn">
+                        <i class="fas fa-eye"></i> Lihat Detail Lengkap
+                    </button>
+                    <button id="hapus-semua-btn" class="btn btn-danger">
+                        <i class="fas fa-trash-alt"></i> Hapus Semua
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Aplikasi Peminjaman Barang Sekolah | Dibuat dengan ❤️ untuk pelayanan sekolah yang lebih baik</p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Data peminjaman default untuk contoh
+        let peminjamanData = [
+            {
+                id: 1,
+                nama: "Budi Santoso",
+                kelas: "11C",
+                barang: "Buku Matematika",
+                jumlah: 2,
+                tanggalPinjam: "2023-10-15",
+                tanggalKembali: "2023-10-22",
+                status: "aktif"
+            },
+            {
+                id: 2,
+                nama: "Sari Dewi",
+                kelas: "10A",
+                barang: "Proyektor",
+                jumlah: 1,
+                tanggalPinjam: "2023-10-10",
+                tanggalKembali: "2023-10-17",
+                status: "dikembalikan"
+            },
+            {
+                id: 3,
+                nama: "Ahmad Fauzi",
+                kelas: "12E",
+                barang: "Laptop Sekolah",
+                jumlah: 1,
+                tanggalPinjam: "2023-10-18",
+                tanggalKembali: "2023-10-25",
+                status: "aktif"
+            }
+        ];
+
+        // DOM Elements
+        const peminjamanForm = document.getElementById('peminjaman-form');
+        const peminjamanBody = document.getElementById('peminjaman-body');
+        const emptyTable = document.getElementById('empty-table');
+        const resetBtn = document.getElementById('reset-btn');
+        const detailBtn = document.getElementById('detail-btn');
+        const hapusSemuaBtn = document.getElementById('hapus-semua-btn');
+        const notification = document.getElementById('notification');
+        
+        // Stat elements
+        const totalPeminjamanEl = document.getElementById('total-peminjaman');
+        const pinjamAktifEl = document.getElementById('pinjam-aktif');
+        const dikembalikanEl = document.getElementById('dikembalikan');
+        const totalBarangEl = document.getElementById('total-barang');
+
+        // Set tanggal default
+        document.getElementById('tanggal-pinjam').valueAsDate = new Date();
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 7);
+        document.getElementById('tanggal-kembali').valueAsDate = tomorrow;
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPeminjamanTable();
+            updateStats();
+            createFloatingElements();
+        });
+
+        // Create floating elements
+        function createFloatingElements() {
+            const lovesContainer = document.getElementById('floating-loves');
+            const starsContainer = document.getElementById('floating-stars');
+            const bubblesContainer = document.getElementById('floating-bubbles');
+            
+            // Create floating loves
+            for (let i = 0; i < 15; i++) {
+                const love = document.createElement('div');
+                love.className = 'floating-love';
+                love.innerHTML = '❤️';
+                love.style.left = Math.random() * 100 + 'vw';
+                love.style.animationDelay = Math.random() * 20 + 's';
+                love.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                lovesContainer.appendChild(love);
+            }
+            
+            // Create floating stars
+            for (let i = 0; i < 10; i++) {
+                const star = document.createElement('div');
+                star.className = 'floating-star';
+                star.innerHTML = '✨';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+            
+            // Create floating bubbles
+            for (let i = 0; i < 20; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'floating-bubble';
+                const size = Math.random() * 30 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDelay = Math.random() * 15 + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // Submit form peminjaman
+        peminjamanForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ambil nilai dari form
+            const nama = document.getElementById('nama').value;
+            const kelas = document.getElementById('kelas').value;
+            const barang = document.getElementById('barang').value;
+            const jumlah = parseInt(document.getElementById('jumlah').value);
+            const tanggalPinjam = document.getElementById('tanggal-pinjam').value;
+            const tanggalKembali = document.getElementById('tanggal-kembali').value;
+            
+            // Validasi form
+            if (!nama || !kelas || !barang || !jumlah || !tanggalPinjam || !tanggalKembali) {
+                showNotification('Harap isi semua field yang diperlukan!', 'danger');
+                return;
+            }
+            
+            // Buat objek peminjaman baru
+            const newPeminjaman = {
+                id: Date.now(), // ID unik berdasarkan timestamp
+                nama: nama,
+                kelas: kelas,
+                barang: barang,
+                jumlah: jumlah,
+                tanggalPinjam: tanggalPinjam,
+                tanggalKembali: tanggalKembali,
+                status: "aktif"
+            };
+            
+            // Tambahkan ke data
+            peminjamanData.push(newPeminjaman);
+            
+            // Render ulang tabel
+            renderPeminjamanTable();
+            
+            // Update statistik
+            updateStats();
+            
+            // Reset form
+            peminjamanForm.reset();
+            
+            // Set tanggal default lagi
+            document.getElementById('tanggal-pinjam').valueAsDate = new Date();
+            const newTomorrow = new Date();
+            newTomorrow.setDate(newTomorrow.getDate() + 7);
+            document.getElementById('tanggal-kembali').valueAsDate = newTomorrow;
+            
+            // Set kelas ke default
+            document.getElementById('kelas').value = '';
+            
+            // Tampilkan notifikasi
+            showNotification(`Peminjaman oleh ${nama} berhasil ditambahkan! 💖`, 'success');
+            
+            // Animasi pada stat
+            animateStat('total-peminjaman');
+        });
+
+        // Reset form
+        resetBtn.addEventListener('click', function() {
+            peminjamanForm.reset();
+            document.getElementById('tanggal-pinjam').valueAsDate = new Date();
+            const newTomorrow = new Date();
+            newTomorrow.setDate(newTomorrow.getDate() + 7);
+            document.getElementById('tanggal-kembali').valueAsDate = newTomorrow;
+            document.getElementById('kelas').value = '';
+            showNotification('Form telah direset ✨', 'success');
+        });
+
+        // Detail peminjaman
+        detailBtn.addEventListener('click', function() {
+            if (peminjamanData.length === 0) {
+                showNotification('Belum ada data peminjaman untuk dilihat 😢', 'danger');
+                return;
+            }
+            
+            let detailText = "=== DETAIL PEMINJAMAN ===\n\n";
+            peminjamanData.forEach((item, index) => {
+                detailText += `${index + 1}. ${item.nama} (${item.kelas})\n`;
+                detailText += `   📦 Barang: ${item.barang} (${item.jumlah})\n`;
+                detailText += `   📅 Pinjam: ${formatTanggal(item.tanggalPinjam)}\n`;
+                detailText += `   📅 Kembali: ${formatTanggal(item.tanggalKembali)}\n`;
+                detailText += `   📊 Status: ${item.status === 'aktif' ? 'Sedang Dipinjam ✨' : 'Telah Dikembalikan ✅'}\n\n`;
+            });
+            
+            alert(detailText);
+        });
+
+        // Hapus semua data
+        hapusSemuaBtn.addEventListener('click', function() {
+            if (peminjamanData.length === 0) {
+                showNotification('Tidak ada data untuk dihapus 😢', 'danger');
+                return;
+            }
+            
+            if (confirm("Apakah Anda yakin ingin menghapus semua data peminjaman? 💔")) {
+                peminjamanData = [];
+                renderPeminjamanTable();
+                updateStats();
+                showNotification('Semua data peminjaman telah dihapus 🗑️', 'success');
+            }
+        });
+
+        // Fungsi untuk merender tabel peminjaman
+        function renderPeminjamanTable() {
+            // Kosongkan body tabel
+            peminjamanBody.innerHTML = '';
+            
+            // Tampilkan pesan kosong jika tidak ada data
+            if (peminjamanData.length === 0) {
+                emptyTable.style.display = 'block';
+                return;
+            }
+            
+            // Sembunyikan pesan kosong
+            emptyTable.style.display = 'none';
+            
+            // Render setiap item peminjaman
+            peminjamanData.forEach(item => {
+                const row = document.createElement('tr');
+                row.dataset.id = item.id;
+                
+                row.innerHTML = `
+                    <td>${item.nama}</td>
+                    <td>${item.kelas}</td>
+                    <td>${item.barang}</td>
+                    <td>${item.jumlah}</td>
+                    <td><span class="status ${item.status === 'aktif' ? 'status-active' : 'status-returned'}">${item.status === 'aktif' ? 'Dipinjam ✨' : 'Dikembalikan ✅'}</span></td>
+                    <td>
+                        <button class="delete-btn" onclick="hapusPeminjaman(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="btn" style="padding: 5px 10px; font-size: 0.8rem;" onclick="ubahStatus(${item.id})">
+                            ${item.status === 'aktif' ? '<i class="fas fa-check"></i> Kembalikan' : '<i class="fas fa-redo"></i> Pinjam Lagi'}
+                        </button>
+                    </td>
+                `;
+                
+                peminjamanBody.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk menghapus peminjaman
+        window.hapusPeminjaman = function(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus data ini? 💔")) {
+                peminjamanData = peminjamanData.filter(item => item.id !== id);
+                renderPeminjamanTable();
+                updateStats();
+                showNotification('Data peminjaman berhasil dihapus 🗑️', 'success');
+            }
+        };
+
+        // Fungsi untuk mengubah status peminjaman
+        window.ubahStatus = function(id) {
+            const itemIndex = peminjamanData.findIndex(item => item.id === id);
+            if (itemIndex !== -1) {
+                const item = peminjamanData[itemIndex];
+                const newStatus = item.status === 'aktif' ? 'dikembalikan' : 'aktif';
+                peminjamanData[itemIndex].status = newStatus;
+                
+                renderPeminjamanTable();
+                updateStats();
+                
+                const actionText = newStatus === 'dikembalikan' ? 'ditandai sebagai dikembalikan ✅' : 'ditandai sebagai dipinjam lagi ✨';
+                showNotification(`Peminjaman oleh ${item.nama} ${actionText}`, 'success');
+                
+                // Animasi pada stat yang sesuai
+                if (newStatus === 'dikembalikan') {
+                    animateStat('dikembalikan');
+                } else {
+                    animateStat('pinjam-aktif');
+                }
+            }
+        };
+
+        // Fungsi untuk update statistik
+        function updateStats() {
+            const totalPeminjaman = peminjamanData.length;
+            const pinjamAktif = peminjamanData.filter(item => item.status === 'aktif').length;
+            const dikembalikan = peminjamanData.filter(item => item.status === 'dikembalikan').length;
+            const totalBarang = peminjamanData.reduce((sum, item) => sum + item.jumlah, 0);
+            
+            totalPeminjamanEl.textContent = totalPeminjaman;
+            pinjamAktifEl.textContent = pinjamAktif;
+            dikembalikanEl.textContent = dikembalikan;
+            totalBarangEl.textContent = totalBarang;
+        }
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type === 'success' ? 'notification-success' : 'notification-danger'}`;
+            notification.classList.add('show');
+            
+            // Sembunyikan notifikasi setelah 3 detik
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Fungsi untuk memformat tanggal
+        function formatTanggal(dateString) {
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', options);
+        }
+
+        // Fungsi untuk animasi stat
+        function animateStat(statId) {
+            const statElement = document.getElementById(statId);
+            statElement.classList.add('pulse');
+            
+            setTimeout(() => {
+                statElement.classList.remove('pulse');
+            }, 1000);
+        }
+
+        // Validasi tanggal pengembalian tidak boleh sebelum tanggal peminjaman
+        document.getElementById('tanggal-pinjam').addEventListener('change', function() {
+            const pinjamDate = new Date(this.value);
+            const kembaliInput = document.getElementById('tanggal-kembali');
+            const kembaliDate = new Date(kembaliInput.value);
+            
+            if (kembaliDate <= pinjamDate) {
+                const newKembaliDate = new Date(pinjamDate);
+                newKembaliDate.setDate(newKembaliDate.getDate() + 7);
+                kembaliInput.valueAsDate = newKembaliDate;
+            }
+        });
+    </script>
+</body>
+</html>
